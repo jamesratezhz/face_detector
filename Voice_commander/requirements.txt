@@ -1,0 +1,4 @@
+sounddevice>=0.5
+SpeechRecognition>=3.19
+faster-whisper>=1.2
+numpy>=1.26
