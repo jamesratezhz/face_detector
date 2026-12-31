@@ -1,0 +1,4 @@
+opencv-python>=4.8,<5
+Pillow>=10.0
+# No other dependencies: YuNet face model (~340 KB) is downloaded once
+# on first use into ./models, and the Haar fallback needs no download.
