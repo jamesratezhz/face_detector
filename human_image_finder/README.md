@@ -22,6 +22,14 @@ Or double-click `run.bat` (it installs dependencies on first run).
 python human_finder.py
 ```
 
+## Project layout
+
+| File | Role |
+|---|---|
+| `human_finder.py` | Entry point (launches the UI) |
+| `ui.py` | Tkinter window, results list, preview, background-thread glue |
+| `backend.py` | Detection backends, folder scanning, file copying — no GUI code |
+
 ## How to use
 
 1. **Input folder** → Browse… and pick the folder containing your JPGs.
