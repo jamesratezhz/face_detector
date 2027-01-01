@@ -6,10 +6,18 @@ set -euo pipefail
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$PROJECT_DIR"
 
+ARCH="$(uname -m)"
+if [ "$ARCH" != "aarch64" ]; then
+    echo "WARNING: detected architecture '$ARCH'."
+    echo "The offline Whisper engine needs 64-bit Raspberry Pi OS (aarch64)."
+    echo "On 32-bit systems the install will fail at faster-whisper."
+    echo
+fi
+
 echo "Installing Voice Notes in $PROJECT_DIR"
 
 sudo apt update
-sudo apt install -y python3-venv libportaudio2 alsa-utils
+sudo apt install -y python3-venv libportaudio2 alsa-utils libgomp1
 
 python3 -m venv .venv
 .venv/bin/pip install --upgrade pip
