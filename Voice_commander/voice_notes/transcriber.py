@@ -56,7 +56,9 @@ class WhisperTranscriber(Transcriber):
                 "faster-whisper is not installed. Run: pip install faster-whisper"
             ) from exc
         try:
-            self._model = WhisperModel(model_size, device="auto", compute_type="auto")
+            # int8 keeps memory low on CPU; "auto" would pick int8_float16,
+            # which spikes RAM during inference.
+            self._model = WhisperModel(model_size, device="auto", compute_type="int8")
         except Exception:
             # CUDA can be present without the required cuDNN libraries; fall
             # back to CPU rather than failing to start.
@@ -70,8 +72,11 @@ class WhisperTranscriber(Transcriber):
                 samples,
                 language=self._language,
                 beam_size=1,
+                best_of=1,
+                temperature=0.0,
                 vad_filter=False,
                 condition_on_previous_text=False,
+                without_timestamps=True,
             )
             return " ".join(segment.text.strip() for segment in segments).strip()
         except Exception as exc:
