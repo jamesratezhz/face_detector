@@ -48,6 +48,18 @@ def main() -> None:
         help="Enable HTTP basic auth with this password",
     )
     parser.add_argument(
+        "--cert",
+        type=Path,
+        default=None,
+        help="TLS certificate file (enables HTTPS; required for browser microphone access)",
+    )
+    parser.add_argument(
+        "--key",
+        type=Path,
+        default=None,
+        help="TLS private key file",
+    )
+    parser.add_argument(
         "--desktop",
         action="store_true",
         help="Run the local tkinter window instead of the web server",
@@ -71,7 +83,7 @@ def main() -> None:
         username=args.username,
         password=args.password,
     )
-    serve(app, host=args.host, port=args.port)
+    serve(app, host=args.host, port=args.port, cert=args.cert, key=args.key)
 
 
 if __name__ == "__main__":

@@ -7,6 +7,9 @@ Wants=network-online.target
 Type=simple
 User=pi
 WorkingDirectory=/home/pi/voice_commander
+# Browsers only allow microphone access on https:// or localhost.
+# Run `sh deploy/make-cert.sh` first, then add `--cert cert.pem --key key.pem`
+# to the ExecStart line below. If you use Tailscale Serve, HTTP is fine.
 ExecStart=/home/pi/voice_commander/.venv/bin/python app.py --host 0.0.0.0 --port 8000 --whisper-model tiny
 Restart=on-failure
 RestartSec=5

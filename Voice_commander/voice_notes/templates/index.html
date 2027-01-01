@@ -13,7 +13,7 @@
       <label>Engine
         <select id="engine"></select>
       </label>
-      <label>Mic
+      <label>Microphone
         <select id="device"></select>
       </label>
     </div>
@@ -29,6 +29,9 @@
     </aside>
 
     <section class="editor-pane">
+      <div id="secure-warning" class="warning" hidden>
+        Microphone access needs HTTPS. Open this page via <strong>https://</strong> or <strong>localhost</strong>.
+      </div>
       <div class="status-row">
         <span id="status-dot" class="dot"></span>
         <span id="status-text">Connecting…</span>
@@ -42,6 +45,7 @@
     </section>
   </main>
 
+  <script src="{{ url_for('static', filename='audio.js') }}"></script>
   <script src="{{ url_for('static', filename='app.js') }}"></script>
 </body>
 </html>

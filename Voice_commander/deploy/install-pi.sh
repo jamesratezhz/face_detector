@@ -1,9 +1,10 @@
-#!/usr/bin/env bash
+#!/bin/sh
 # Install Voice Notes on a Raspberry Pi (64-bit Raspberry Pi OS).
-# Run from anywhere:  bash deploy/install-pi.sh
-set -euo pipefail
+# Run from anywhere:  sh deploy/install-pi.sh
+set -eu
 
-PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 cd "$PROJECT_DIR"
 
 ARCH="$(uname -m)"
