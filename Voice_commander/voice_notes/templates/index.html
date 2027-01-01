@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voice Notes</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Voice Notes</h1>
+    <div class="controls">
+      <label>Engine
+        <select id="engine"></select>
+      </label>
+      <label>Mic
+        <select id="device"></select>
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <aside>
+      <div class="aside-head">
+        <span>SAVED NOTES</span>
+        <button id="new-note" class="btn primary small" type="button">New</button>
+      </div>
+      <ul id="notes"></ul>
+    </aside>
+
+    <section class="editor-pane">
+      <div class="status-row">
+        <span id="status-dot" class="dot"></span>
+        <span id="status-text">Connecting…</span>
+        <span class="hint">Say “new note”, “save note”, “stop listening”</span>
+      </div>
+      <textarea id="editor" placeholder="Your words will appear here…" spellcheck="false"></textarea>
+      <div class="actions">
+        <button id="listen" class="btn primary" type="button">● Start Listening</button>
+        <button id="save" class="btn" type="button">Save Note</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

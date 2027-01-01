@@ -1,0 +1,15 @@
+[Unit]
+Description=Voice Notes web server
+After=network-online.target sound.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/voice_commander
+ExecStart=/home/pi/voice_commander/.venv/bin/python app.py --host 0.0.0.0 --port 8000 --whisper-model tiny
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

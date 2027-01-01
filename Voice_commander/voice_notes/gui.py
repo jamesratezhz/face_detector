@@ -133,6 +133,11 @@ class VoiceNotesApp(tk.Tk):
             bg=COLORS["panel"], fg=COLORS["muted"],
         ).pack(anchor="w", padx=14, pady=(14, 8))
 
+        buttons = tk.Frame(sidebar, bg=COLORS["panel"])
+        buttons.pack(side="bottom", fill="x", padx=10, pady=12)
+        self._make_button(buttons, "New Note", lambda: self._new_note(), primary=True).pack(side="left")
+        self._make_button(buttons, "Delete", self._delete_note).pack(side="left", padx=(8, 0))
+
         list_frame = tk.Frame(sidebar, bg=COLORS["panel"])
         list_frame.pack(fill="both", expand=True, padx=10)
 
@@ -153,11 +158,6 @@ class VoiceNotesApp(tk.Tk):
         self._notes_list.pack(side="left", fill="both", expand=True)
         scrollbar.pack(side="right", fill="y")
         self._notes_list.bind("<<ListboxSelect>>", self._on_note_select)
-
-        buttons = tk.Frame(sidebar, bg=COLORS["panel"])
-        buttons.pack(fill="x", padx=10, pady=12)
-        self._make_button(buttons, "New Note", lambda: self._new_note(), primary=True).pack(side="left")
-        self._make_button(buttons, "Delete", self._delete_note).pack(side="left", padx=(8, 0))
 
     def _build_main(self, parent: tk.Frame) -> None:
         main = tk.Frame(
@@ -185,6 +185,30 @@ class VoiceNotesApp(tk.Tk):
             font=("Segoe UI", 9), bg=COLORS["panel"], fg=COLORS["muted"],
         ).pack(side="right")
 
+        # Pack the action bar before the editor so it keeps its space when the
+        # window is short; the editor absorbs the remaining height.
+        controls = tk.Frame(main, bg=COLORS["panel"])
+        controls.pack(side="bottom", fill="x", padx=18, pady=(0, 16))
+
+        self._listen_btn = tk.Button(
+            controls,
+            text="●  Start Listening",
+            command=self._toggle_listening,
+            font=("Segoe UI Semibold", 11),
+            bg=COLORS["accent"],
+            fg="white",
+            activebackground=COLORS["accent_hover"],
+            activeforeground="white",
+            relief="flat",
+            bd=0,
+            padx=18,
+            pady=9,
+            cursor="hand2",
+            highlightthickness=0,
+        )
+        self._listen_btn.pack(side="left")
+        self._make_button(controls, "Save Note", lambda: self._save_current()).pack(side="left", padx=(10, 0))
+
         editor_frame = tk.Frame(main, bg=COLORS["panel"])
         editor_frame.pack(fill="both", expand=True, padx=18, pady=(12, 12))
 
@@ -207,28 +231,6 @@ class VoiceNotesApp(tk.Tk):
         self._editor.pack(side="left", fill="both", expand=True)
         editor_scroll.pack(side="right", fill="y")
         self._editor.bind("<<Modified>>", self._on_editor_modified)
-
-        controls = tk.Frame(main, bg=COLORS["panel"])
-        controls.pack(fill="x", padx=18, pady=(0, 16))
-
-        self._listen_btn = tk.Button(
-            controls,
-            text="●  Start Listening",
-            command=self._toggle_listening,
-            font=("Segoe UI Semibold", 11),
-            bg=COLORS["accent"],
-            fg="white",
-            activebackground=COLORS["accent_hover"],
-            activeforeground="white",
-            relief="flat",
-            bd=0,
-            padx=18,
-            pady=9,
-            cursor="hand2",
-            highlightthickness=0,
-        )
-        self._listen_btn.pack(side="left")
-        self._make_button(controls, "Save Note", lambda: self._save_current()).pack(side="left", padx=(10, 0))
 
     def _make_button(self, parent, text, command, primary=False):
         bg = COLORS["accent"] if primary else COLORS["button"]

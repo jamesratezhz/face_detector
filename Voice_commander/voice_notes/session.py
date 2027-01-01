@@ -54,7 +54,10 @@ class VoiceSession:
         self._running = False
         self._recorder.stop()
         self._segments.put(None)
-        self._worker.join(timeout=2.0)
+        # A spoken "stop listening" command arrives on the worker thread, so
+        # only join when called from another thread.
+        if self._worker is not threading.current_thread():
+            self._worker.join(timeout=2.0)
 
     def _run(self) -> None:
         while True:

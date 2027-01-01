@@ -1,11 +1,13 @@
-"""Entry point for the Voice Notes desktop app."""
+"""Entry point for Voice Notes.
+
+Runs the web server by default so the app can be hosted on a Raspberry Pi and
+opened from any browser. Use ``--desktop`` for the local tkinter window.
+"""
 
 from __future__ import annotations
 
 import argparse
 from pathlib import Path
-
-from voice_notes.gui import VoiceNotesApp
 
 
 def main() -> None:
@@ -24,9 +26,52 @@ def main() -> None:
         choices=["tiny", "base", "small", "medium", "large-v3"],
         help="Whisper model size for the offline engine (default: base)",
     )
+    parser.add_argument(
+        "--host",
+        default="0.0.0.0",
+        help="Address to bind the web server (default: 0.0.0.0)",
+    )
+    parser.add_argument(
+        "--port",
+        type=int,
+        default=8000,
+        help="Port for the web server (default: 8000)",
+    )
+    parser.add_argument(
+        "--username",
+        default="admin",
+        help="Username for optional HTTP basic auth (default: admin)",
+    )
+    parser.add_argument(
+        "--password",
+        default=None,
+        help="Enable HTTP basic auth with this password",
+    )
+    parser.add_argument(
+        "--desktop",
+        action="store_true",
+        help="Run the local tkinter window instead of the web server",
+    )
     args = parser.parse_args()
-    app = VoiceNotesApp(notes_dir=args.notes_dir, whisper_model=args.whisper_model)
-    app.mainloop()
+
+    if args.desktop:
+        from voice_notes.gui import VoiceNotesApp
+
+        VoiceNotesApp(
+            notes_dir=args.notes_dir,
+            whisper_model=args.whisper_model,
+        ).mainloop()
+        return
+
+    from voice_notes.server import create_app, serve
+
+    app = create_app(
+        notes_dir=args.notes_dir,
+        whisper_model=args.whisper_model,
+        username=args.username,
+        password=args.password,
+    )
+    serve(app, host=args.host, port=args.port)
 
 
 if __name__ == "__main__":
